@@ -14,6 +14,11 @@ ns.DEFAULTS = {
     weatherGap    = 2,
 }
 
+function ns.MinimapIsSquare()
+    local shape = type(GetMinimapShape) == "function" and GetMinimapShape()
+    return shape == "SQUARE"
+end
+
 local listeners = {}
 
 local function Notify(key, value)

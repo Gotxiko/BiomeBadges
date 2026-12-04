@@ -1,5 +1,6 @@
 -- Biome badges sit beside the minimap's day / night badge (MinimapCluster.DielFrame) and follow it
--- down the minimap's edge. Weather badges mirror them on the left side.
+-- down the minimap's edge (a square minimap's too: see SquareOffset). Weather badges mirror them on
+-- the left side.
 local _, ns = ...
 
 local L, Readable = ns.L, ns.Readable
@@ -202,17 +203,116 @@ local function CircleOffset(rx, ry, i, size, base, margin, gap)
     return r * math.cos(a) - rx, r * math.sin(a) - ry
 end
 
+-- A square minimap: the badges walk a rectangle around the map's centre with half sizes hx, hy, from
+-- the badge at (rx, ry) (its nearest spot on the rectangle). onLine: the rectangle is already the line
+-- to sit on (a border's); otherwise it is grown by however far that badge stands past it, so the badge
+-- sits on it. The walk heads for the middle of the badge's side edge: up the side from a bottom
+-- corner (clear of anything along the map's bottom), down it from a top one.
+local function SquareOffset(rx, ry, hx, hy, i, size, base, margin, gap, onLine)
+    local d = BadgeDist(i, size, base, margin, gap)
+    if not onLine then
+        local out = math.max(math.abs(rx) - hx, math.abs(ry) - hy)
+        hx, hy = hx + out, hy + out
+    end
+    if hx <= 0 or hy <= 0 then return 0, -d end
+    local P = 4 * (hx + hy)
+    -- perimeter position t, counterclockwise from the bottom-right corner
+    local function At(t)
+        t = t % P
+        if t < 2 * hy then return hx, -hy + t end
+        t = t - 2 * hy
+        if t < 2 * hx then return hx - t, hy end
+        t = t - 2 * hx
+        if t < 2 * hy then return -hx, hy - t end
+        return -hx + (t - 2 * hy), -hy
+    end
+    local function T(x, y)
+        x, y = math.max(-hx, math.min(hx, x)), math.max(-hy, math.min(hy, y))
+        if hx - math.abs(x) <= hy - math.abs(y) then
+            if x >= 0 then return y + hy end
+            return 2 * hy + 2 * hx + (hy - y)
+        end
+        if y >= 0 then return 2 * hy + (hx - x) end
+        return 4 * hy + 2 * hx + (x + hx)
+    end
+    local t = T(rx, ry)
+    local side = rx >= 0 and 1 or -1
+    local toward = (T(side * hx, 0) - t) % P
+    local dir
+    if toward < 0.5 or toward > P - 0.5 then
+        dir = -side -- already at the side's middle: keep going down
+    else
+        dir = toward <= P / 2 and 1 or -1
+    end
+    local x, y = At(t + dir * d)
+    return x - rx, y - ry
+end
+
+local MinimapIsSquare = ns.MinimapIsSquare
+
+-- FlareUI's square map: its map frame (the terrain can sit off its centre, moved by a node addon's
+-- scan) and how far in from that frame's edge its border line runs
+local function FlareSquare()
+    local mm = type(FlareUI) == "table" and type(FlareUI.modules) == "table" and FlareUI.modules.Minimap
+    local art = type(mm) == "table" and mm.Frame
+    if not (art and art.GetCenter and art:IsVisible()) then return nil end
+    local ok, spec = pcall(mm.SquareBorder)
+    local inset = ok and type(spec) == "table" and tonumber(spec.eye) or 3
+    return art, inset
+end
+
+-- the square map's centre and half sizes in screen pixels, and the border line's inset (nil: none
+-- known, the badges then keep to the day / night badge's own line); nil for a round map
+local function SquareBox()
+    if not MinimapIsSquare() then return nil end
+    local art, inset = FlareSquare()
+    art = art or Minimap
+    local cx, cy = art:GetCenter()
+    local w, h = art:GetSize()
+    if not (cx and w and w > 0) then return nil end
+    local s = art:GetEffectiveScale()
+    return cx * s, cy * s, w / 2 * s, h / 2 * s, inset and inset * s
+end
+
+-- the map's centre in screen pixels
+local function MapCenter()
+    local cx, cy, hx, hy, inset = SquareBox()
+    if cx then return cx, cy, hx, hy, inset end
+    local mx, my = Minimap:GetCenter()
+    if not mx then return nil end
+    local ms = Minimap:GetEffectiveScale()
+    return mx * ms, my * ms
+end
+
 local function MinimapOffset(frame, i, size, base, margin, gap)
     local es = frame:GetEffectiveScale()
     local dx, dy = frame:GetCenter()
-    local mx, my = Minimap:GetCenter()
-    if not (dx and mx) then return 0, -BadgeDist(i, size, base, margin, gap) end
-    local ms = Minimap:GetEffectiveScale()
-    return CircleOffset((dx * es - mx * ms) / es, (dy * es - my * ms) / es, i, size, base, margin, gap)
+    local cx, cy, hx, hy, inset = MapCenter()
+    if not (dx and cx) then return 0, -BadgeDist(i, size, base, margin, gap) end
+    local rx, ry = (dx * es - cx) / es, (dy * es - cy) / es
+    if hx then
+        if inset then hx, hy = hx - inset, hy - inset end
+        return SquareOffset(rx, ry, hx / es, hy / es, i, size, base, margin, gap, inset ~= nil)
+    end
+    return CircleOffset(rx, ry, i, size, base, margin, gap)
 end
 
+-- 1 when frame sits right of the map's centre, -1 left of it: the side its badges slide in from
+local function SideOf(frame)
+    local dx = frame:GetCenter()
+    local cx = MapCenter()
+    if not (dx and cx) then return 1 end
+    return dx * frame:GetEffectiveScale() >= cx and 1 or -1
+end
+
+-- on a square minimap the biome badges keep at least this far from the day / night badge in its
+-- corner; the margin setting adds to it
+local SQUARE_BIOME_ROOM = 16
+
 local function Spacing(prefix)
-    return tonumber(ns.Get(prefix .. "Margin")) or DEFAULT_GAP, tonumber(ns.Get(prefix .. "Gap")) or DEFAULT_GAP
+    local margin = tonumber(ns.Get(prefix .. "Margin")) or DEFAULT_GAP
+    if prefix == "biome" and MinimapIsSquare() then margin = margin + SQUARE_BIOME_ROOM end
+    return margin, tonumber(ns.Get(prefix .. "Gap")) or DEFAULT_GAP
 end
 
 local SLIDE, OUT, IN = 14, 0.2, 0.3
@@ -225,12 +325,11 @@ local function Place(f, dx, alpha)
     f:SetAlpha(alpha)
 end
 
--- A row of badges on parent. offset(i, size, base) gives badge i's position; side is 1 to slide on
--- the right, -1 on the left. On row:Set(kinds), kept badges glide to their new spot, removed ones
+-- A row of badges on parent. offset(i, size, base) gives badge i's position; side (row.side) is 1 to
+-- slide on the right, -1 on the left. On row:Set(kinds), kept badges glide to their new spot, removed ones
 -- slide out, then new ones slide in.
 local function NewRow(parent, offset, name, side)
-    side = side or 1
-    local row = { frames = {}, scale = 1 }
+    local row = { frames = {}, scale = 1, side = side or 1 }
     local anim = CreateFrame("Frame")
     anim:Hide()
     local function Run(duration, step, done)
@@ -292,7 +391,7 @@ local function NewRow(parent, offset, name, side)
                 if f:IsShown() then
                     m.x, m.y, m.a = (f.ox or tx) + (f.dx or 0), f.oy or ty, f:GetAlpha()
                 else
-                    m.x, m.y, m.a = tx + SLIDE * side, ty, 0
+                    m.x, m.y, m.a = tx + SLIDE * self.side, ty, 0
                 end
                 f.ox, f.oy = m.x, m.y
                 Place(f, 0, m.a)
@@ -320,7 +419,7 @@ local function NewRow(parent, offset, name, side)
         end
         Run(OUT, function(t)
             for i, f in ipairs(outs) do
-                Place(f, outFrom[i][2] + (SLIDE * side - outFrom[i][2]) * t, outFrom[i][1] * (1 - t))
+                Place(f, outFrom[i][2] + (SLIDE * self.side - outFrom[i][2]) * t, outFrom[i][1] * (1 - t))
             end
         end, function()
             for _, f in ipairs(outs) do
@@ -340,6 +439,7 @@ local function HookDiel(diel)
     diel.__biomeBadgesHooked = true
     hooksecurefunc(diel, "SetPoint", function() ns.Queue() end)
     hooksecurefunc(diel, "SetScale", function() ns.Queue() end)
+    Minimap:HookScript("OnSizeChanged", function() ns.Queue() end)
 end
 
 local function UpdateBiome(diel)
@@ -359,6 +459,7 @@ local function UpdateBiome(diel)
         return MinimapOffset(diel, i, size, base, margin, gap)
     end, "BiomeBadges_Biome_")
     biomeRow.scale = (tonumber(ns.Get("biomeSize")) or 100) / 100
+    biomeRow.side = SideOf(diel)
     biomeRow:Set(kinds)
 end
 
@@ -371,12 +472,11 @@ local function WeatherAnchor(diel)
     weatherAnchor:SetFrameLevel(diel:GetFrameLevel())
     local es = diel:GetEffectiveScale()
     local dx, dy = diel:GetCenter()
-    local mx = Minimap:GetCenter()
-    if not (dx and mx) then return nil end
-    local ms = Minimap:GetEffectiveScale()
+    local cx = MapCenter()
+    if not (dx and cx) then return nil end
     local ws = weatherAnchor:GetEffectiveScale()
     weatherAnchor:ClearAllPoints()
-    weatherAnchor:SetPoint("CENTER", UIParent, "BOTTOMLEFT", (2 * mx * ms - dx * es) / ws, dy * es / ws)
+    weatherAnchor:SetPoint("CENTER", UIParent, "BOTTOMLEFT", (2 * cx - dx * es) / ws, dy * es / ws)
     return weatherAnchor
 end
 
@@ -390,6 +490,7 @@ local function UpdateWeather(diel)
         return MinimapOffset(anchor, i, size, base, margin, gap)
     end, "BiomeBadges_Weather_", -1)
     weatherRow.scale = (tonumber(ns.Get("weatherSize")) or 100) / 100
+    weatherRow.side = -SideOf(diel)
     weatherRow:Set(kinds)
 end
 
@@ -409,7 +510,7 @@ function ns.Queue()
 end
 
 -- used by the settings preview
-ns.NewRow, ns.CircleOffset, ns.Spacing = NewRow, CircleOffset, Spacing
+ns.NewRow, ns.CircleOffset, ns.SquareOffset, ns.Spacing = NewRow, CircleOffset, SquareOffset, Spacing
 ns.ZoneKind, ns.WeatherKind = ZoneKind, WeatherKind
 function ns.DayBadge(parent)
     local f = BuildBadge(parent, "day")

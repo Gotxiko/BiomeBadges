@@ -215,8 +215,16 @@ local function BuildFlare(parent, mm)
     return {
         frame = f, diel = f.Badge,
         Center = function()
-            if f.Square and f.Square:IsShown() then return f.Square.Terrain end
+            if f.Square and f.Square:IsShown() then return f.Square.Art or f.Square.Terrain end
             return f.Round and f.Round.Terrain
+        end,
+        -- the square sample's map frame and its border line's inset
+        Square = function()
+            if not (f.Square and f.Square:IsShown()) then return nil end
+            local ok, spec = pcall(mm.SquareBorder)
+            local inset = ok and type(spec) == "table" and tonumber(spec.eye) or nil
+            if f.Square.Art then return f.Square.Art, inset or 3 end
+            return f.Square.Terrain
         end,
         Draw = function()
             local ok2, w, h = pcall(mm.DrawSample, f, "map")
@@ -246,18 +254,36 @@ local function DielOffset(v)
     return (dx * es - cx * cs) / es, (dy * es - cy * cs) / es
 end
 
+-- badge i's offset from a badge at (rx, ry): along the square sample's edge, else the circle's
+local function RowOffset(v, rx, ry, i, size, base, margin, gap)
+    local box, inset
+    if v.Square then box, inset = v.Square() end
+    if box then
+        local w, h = box:GetSize()
+        if w and w > 0 then
+            local k = box:GetEffectiveScale() / v.diel:GetEffectiveScale()
+            local hx, hy = w * k / 2, h * k / 2
+            if inset then hx, hy = hx - inset * k, hy - inset * k end
+            return ns.SquareOffset(rx, ry, hx, hy, i, size, base, margin, gap, inset ~= nil)
+        end
+    end
+    return ns.CircleOffset(rx, ry, i, size, base, margin, gap)
+end
+
 local function AddRows(v)
     v.row = ns.NewRow(v.diel, function(i, size, base)
         local margin, gap = ns.Spacing("biome")
         local rx, ry = DielOffset(v)
-        return ns.CircleOffset(rx or DIEL_X, ry or DIEL_Y, i, size, base, margin, gap)
+        v.row.side = (rx or DIEL_X) >= 0 and 1 or -1
+        return RowOffset(v, rx or DIEL_X, ry or DIEL_Y, i, size, base, margin, gap)
     end)
     v.wa = CreateFrame("Frame", nil, v.diel:GetParent())
     v.wa:SetSize(1, 1)
     v.weatherRow = ns.NewRow(v.wa, function(i, size, base)
         local margin, gap = ns.Spacing("weather")
         local rx, ry = DielOffset(v)
-        return ns.CircleOffset(-(rx or DIEL_X), ry or DIEL_Y, i, size, base, margin, gap)
+        v.weatherRow.side = (rx or DIEL_X) >= 0 and -1 or 1
+        return RowOffset(v, -(rx or DIEL_X), ry or DIEL_Y, i, size, base, margin, gap)
     end, nil, -1)
 end
 

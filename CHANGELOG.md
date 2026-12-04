@@ -1,5 +1,9 @@
 # Biome Badges
 
+## 1.0.2
+
+- Fixed compatibility with FlareUI's square minimap.
+
 ## 1.0.1
 
 Code cleanup and correctness fixes.
