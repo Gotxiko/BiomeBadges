@@ -2,43 +2,43 @@
 -- down the minimap's edge. Weather badges mirror them on the left side.
 local _, ns = ...
 
-local L, Readable, Fold = ns.L, ns.Readable, ns.Fold
+local L, Readable = ns.L, ns.Readable
 
 local ZONE_TYPES = {}
-for i, key in ipairs({ "pradera", "paramo", "embrujada", "pantano", "montana", "nevada", "desierto", "ciudad", "subterranea", "volcanica" }) do
+for i, key in ipairs({ "grassland", "wasteland", "haunted", "swamp", "mountain", "snowy", "desert", "city", "underground", "volcanic" }) do
     ZONE_TYPES[i] = { key = key, name = L.zoneNames[key] or key, order = i }
 end
 
 -- Enum.WeatherType name -> badge
 local WEATHER_KINDS = {
-    Rain          = { key = "lluvia" },
-    Snow          = { key = "nieve" },
-    Sandstorm     = { key = "arena" },
-    Miscellaneous = { key = "niebla" },
+    Rain        = { key = "rain" },
+    Snow        = { key = "snow" },
+    Sandstorm   = { key = "sandstorm" },
+    Miscellaneous = { key = "other" },
 }
 
 -- Candidates in order, "atlas:<name>" or a file path; the first one the client has is used, so a
 -- missing file never shows as a green square.
 local GI = "Interface\\Icons\\"
 local ART = {
-    pradera     = { GI .. "INV_Misc_Flower_02", GI .. "Spell_Nature_Regeneration" },
-    paramo      = { GI .. "INV_Misc_Bone_01", GI .. "Ability_Hunter_Pathfinding" },
-    embrujada   = { GI .. "Spell_Shadow_Haunting", GI .. "Spell_Shadow_GatherShadows", GI .. "Spell_Shadow_RaiseDead" },
-    pantano     = { GI .. "Spell_Nature_AbolishMagic", GI .. "INV_Misc_Herb_11" },
-    montana     = { GI .. "INV_Stone_15", GI .. "Spell_Nature_EarthBindTotem" },
-    nevada      = { GI .. "Spell_Frost_FrostNova", GI .. "Spell_Frost_IceStorm" },
-    desierto    = { GI .. "Spell_Nature_Cyclone", GI .. "INV_Misc_Dust_01" },
-    ciudad      = {
+    grassland   = { GI .. "INV_Misc_Flower_02", GI .. "Spell_Nature_Regeneration" },
+    wasteland   = { GI .. "INV_Misc_Bone_01", GI .. "Ability_Hunter_Pathfinding" },
+    haunted     = { GI .. "Spell_Shadow_Haunting", GI .. "Spell_Shadow_GatherShadows", GI .. "Spell_Shadow_RaiseDead" },
+    swamp       = { GI .. "Spell_Nature_AbolishMagic", GI .. "INV_Misc_Herb_11" },
+    mountain    = { GI .. "INV_Stone_15", GI .. "Spell_Nature_EarthBindTotem" },
+    snowy       = { GI .. "Spell_Frost_FrostNova", GI .. "Spell_Frost_IceStorm" },
+    desert      = { GI .. "Spell_Nature_Cyclone", GI .. "INV_Misc_Dust_01" },
+    city        = {
         Alliance = { GI .. "INV_Misc_Tournaments_Banner_Human", GI .. "INV_BannerPVP_02", GI .. "Ability_Warrior_DefensiveStance" },
         Horde    = { GI .. "INV_Misc_Tournaments_Banner_Orc", GI .. "INV_BannerPVP_01", GI .. "Ability_Warrior_DefensiveStance" },
         Neutral  = { GI .. "Ability_Warrior_DefensiveStance", GI .. "INV_Misc_Map_01" },
     },
-    subterranea = { GI .. "Spell_Nature_Earthquake", GI .. "INV_Pick_02" },
-    volcanica   = { GI .. "Spell_Fire_Volcano", GI .. "Spell_Fire_Fire" },
-    lluvia      = { GI .. "Spell_Nature_Rain", GI .. "Spell_Nature_CallStorm", GI .. "Spell_Nature_StormReach" },
-    nieve       = { GI .. "Spell_Frost_IceStorm", GI .. "Spell_Frost_FrostShock" },
-    arena       = { GI .. "Spell_Nature_Cyclone", GI .. "Ability_Druid_Cyclone" },
-    niebla      = { GI .. "Spell_Frost_ArcticWinds", GI .. "Spell_Nature_Cyclone" },
+    underground = { GI .. "Spell_Nature_Earthquake", GI .. "INV_Pick_02" },
+    volcanic    = { GI .. "Spell_Fire_Volcano", GI .. "Spell_Fire_Fire" },
+    rain        = { GI .. "Spell_Nature_Rain", GI .. "Spell_Nature_CallStorm", GI .. "Spell_Nature_StormReach" },
+    snow        = { GI .. "Spell_Frost_IceStorm", GI .. "Spell_Frost_FrostShock" },
+    sandstorm   = { GI .. "Spell_Nature_Cyclone", GI .. "Ability_Druid_Cyclone" },
+    other       = { GI .. "Spell_Frost_ArcticWinds", GI .. "Spell_Nature_Cyclone" },
     _any        = { GI .. "INV_Misc_Map_01", GI .. "INV_Misc_QuestionMark" },
 }
 
@@ -81,7 +81,7 @@ local function AreaName(id)
     if type(name) == "string" and name ~= "" and Readable(name) then return name end
 end
 
--- folded name -> { [kind] = true }, indexed by the English and Spanish names and by the client's own
+-- lowercased place name -> { [kind] = true }, indexed by the English name and by the client's own
 -- names for the place's area IDs
 local zoneIndex
 local function ZoneData(name)
@@ -90,16 +90,15 @@ local function ZoneData(name)
         local ids = ns.ZONE_AREA_IDS or {}
         for _, row in ipairs(ns.ZONE_DATA or {}) do
             local set = {}
-            for i = 3, #row do set[row[i]] = true end
-            zoneIndex[Fold(row[1])] = set
-            if row[2] then zoneIndex[Fold(row[2])] = set end
+            for i = 2, #row do set[row[i]] = true end
+            zoneIndex[row[1]:lower()] = set
             for _, id in ipairs(ids[row[1]] or {}) do
                 local n = AreaName(id)
-                if n then zoneIndex[Fold(n)] = set end
+                if n then zoneIndex[n:lower()] = set end
             end
         end
     end
-    return zoneIndex[Fold(name)]
+    return zoneIndex[name:lower()]
 end
 
 -- A listed subzone takes precedence over its zone.
@@ -436,13 +435,13 @@ function ns.ZoneInfo()
         print(ns.PREFIX .. L.notListed:format(here[1]))
     end
     local api = C_Weather and C_Weather.GetCurrentWeather
-    if not api then print(ns.PREFIX .. "C_Weather.GetCurrentWeather: missing") return end
+    if not api then print(ns.PREFIX .. L.weatherMissing) return end
     local ok, w = pcall(api)
-    if not ok then print(ns.PREFIX .. "C_Weather.GetCurrentWeather: error " .. tostring(w)) return end
-    if type(w) ~= "table" then print(ns.PREFIX .. "C_Weather.GetCurrentWeather: " .. type(w)) return end
-    if not Readable(w.type) then print(ns.PREFIX .. "weather: secret") return end
+    if not ok then print(ns.PREFIX .. L.weatherError:format(tostring(w))) return end
+    if type(w) ~= "table" then print(ns.PREFIX .. L.weatherError:format(type(w))) return end
+    if not Readable(w.type) then print(ns.PREFIX .. L.weatherSecret) return end
     local k = CurrentWeather()
-    print(ns.PREFIX .. ("weather type %s, intensity %s -> %s"):format(tostring(w.type), tostring(w.intensity),
+    print(ns.PREFIX .. L.weatherInfo:format(tostring(w.type), tostring(w.intensity),
         k and k.name or L.clear))
 end
 

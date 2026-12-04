@@ -3,11 +3,11 @@ local _, ns = ...
 
 ns.Translate({ "zhTW" }, {
     zoneNames = {
-        pradera = "草原", paramo = "荒原", embrujada = "鬧鬼區域", pantano = "沼澤",
-        montana = "山地", nevada = "雪原", desierto = "沙漠", ciudad = "要塞與城市",
-        subterranea = "地下區域", volcanica = "火山區域",
+        grassland = "草原", wasteland = "荒原", haunted = "鬧鬼區域", swamp = "沼澤",
+        mountain = "山地", snowy = "雪原", desert = "沙漠", city = "要塞與城市",
+        underground = "地下區域", volcanic = "火山區域",
     },
-    weatherNames = { lluvia = "雨", nieve = "雪", arena = "沙塵暴", niebla = "其他天氣" },
+    weatherNames = { rain = "雨", snow = "雪", sandstorm = "沙塵暴", other = "其他天氣" },
     intro       = "小地圖周圍的圓形徽章：你所在區域的類型，以及目前的天氣。",
     biome       = "生態徽章",
     biomeDesc   = "你所在區域的類型（草原、荒原……），每種一個徽章，位於小地圖晝夜徽章旁；有多個時沿小地圖邊緣向下排列。滑鼠游標停留可查看名稱。",

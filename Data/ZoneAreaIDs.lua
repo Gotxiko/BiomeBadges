@@ -1,10 +1,7 @@
--- BiomeBadges — the zone list's places as area IDs (AreaTable), so they're found in any client
--- language: the game gives each ID's name in your client's own (C_Map.GetAreaInfo), and that name is
--- what GetZoneText / GetSubZoneText return. Every area of that English name is listed (a zone and
--- its instance, a phased copy...).
+-- Area IDs (AreaTable) for each place in Data\ZoneTypes.lua. C_Map.GetAreaInfo returns an ID's name
+-- in the client's language, which is what GetZoneText / GetSubZoneText return there.
 --
--- Generated from WoW Forever's AreaTable (build 1.60.1.71139, wago.tools), 2026-12-04. A place
--- added to Data\ZoneTypes.lua without an entry here is still found by its English or Spanish name.
+-- Generated from WoW Forever's AreaTable (build 1.60.1.71139, wago.tools), 2026-12-04.
 
 local _, ns = ...
 

@@ -3,11 +3,11 @@ local _, ns = ...
 
 ns.Translate({ "koKR" }, {
     zoneNames = {
-        pradera = "초원", paramo = "황무지", embrujada = "유령 출몰 지역", pantano = "늪지대",
-        montana = "산악 지대", nevada = "설원", desierto = "사막", ciudad = "요새와 도시",
-        subterranea = "지하 지역", volcanica = "화산 지대",
+        grassland = "초원", wasteland = "황무지", haunted = "유령 출몰 지역", swamp = "늪지대",
+        mountain = "산악 지대", snowy = "설원", desert = "사막", city = "요새와 도시",
+        underground = "지하 지역", volcanic = "화산 지대",
     },
-    weatherNames = { lluvia = "비", nieve = "눈", arena = "모래폭풍", niebla = "기타 날씨" },
+    weatherNames = { rain = "비", snow = "눈", sandstorm = "모래폭풍", other = "기타 날씨" },
     intro       = "미니맵 주위의 둥근 배지: 현재 있는 지역의 종류와 날씨를 보여줍니다.",
     biome       = "생물군계 배지",
     biomeDesc   = "현재 있는 지역의 종류(초원, 황무지...)를 미니맵의 낮 / 밤 배지 옆에 하나씩 배지로 표시합니다. 여러 개일 때는 미니맵 가장자리를 따라 아래로 이어집니다. 배지에 마우스를 올리면 이름이 표시됩니다.",

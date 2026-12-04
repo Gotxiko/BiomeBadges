@@ -3,11 +3,11 @@ local _, ns = ...
 
 ns.Translate({ "esES", "esMX" }, {
     zoneNames = {
-        pradera = "Praderas", paramo = "Páramos", embrujada = "Zonas embrujadas", pantano = "Pantanos",
-        montana = "Zonas montañosas", nevada = "Zonas nevadas", desierto = "Desiertos", ciudad = "Fortalezas y ciudades",
-        subterranea = "Zonas subterráneas", volcanica = "Zonas volcánicas",
+        grassland = "Praderas", wasteland = "Páramos", haunted = "Zonas embrujadas", swamp = "Pantanos",
+        mountain = "Zonas montañosas", snowy = "Zonas nevadas", desert = "Desiertos", city = "Fortalezas y ciudades",
+        underground = "Zonas subterráneas", volcanic = "Zonas volcánicas",
     },
-    weatherNames = { lluvia = "Lluvia", nieve = "Nieve", arena = "Tormenta de arena", niebla = "Otro clima" },
+    weatherNames = { rain = "Lluvia", snow = "Nieve", sandstorm = "Tormenta de arena", other = "Otro clima" },
     intro       = "Insignias redondas alrededor del minimapa: los tipos de zona en que estás y el clima.",
     biome       = "Insignias de bioma",
     biomeDesc   = "Los tipos de zona en que estás (praderas, páramos...), una insignia cada uno junto a la de día / noche del minimapa; si hay varias, siguen hacia abajo por el borde. Pasa el ratón por una para ver su nombre.",

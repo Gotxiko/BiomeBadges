@@ -3,11 +3,11 @@ local _, ns = ...
 
 ns.Translate({ "deDE" }, {
     zoneNames = {
-        pradera = "Grasland", paramo = "Ödland", embrujada = "Heimgesuchte Gebiete", pantano = "Sümpfe",
-        montana = "Gebirge", nevada = "Verschneite Gebiete", desierto = "Wüsten", ciudad = "Festungen und Städte",
-        subterranea = "Unterirdische Gebiete", volcanica = "Vulkanische Gebiete",
+        grassland = "Grasland", wasteland = "Ödland", haunted = "Heimgesuchte Gebiete", swamp = "Sümpfe",
+        mountain = "Gebirge", snowy = "Verschneite Gebiete", desert = "Wüsten", city = "Festungen und Städte",
+        underground = "Unterirdische Gebiete", volcanic = "Vulkanische Gebiete",
     },
-    weatherNames = { lluvia = "Regen", nieve = "Schnee", arena = "Sandsturm", niebla = "Anderes Wetter" },
+    weatherNames = { rain = "Regen", snow = "Schnee", sandstorm = "Sandsturm", other = "Anderes Wetter" },
     intro       = "Runde Abzeichen um die Minikarte: die Gebietsarten, in denen du dich befindest, und das Wetter.",
     biome       = "Biom-Abzeichen",
     biomeDesc   = "Die Gebietsarten, in denen du dich befindest (Grasland, Ödland...), je ein Abzeichen neben dem Tag-/Nacht-Abzeichen der Minikarte; bei mehreren reihen sie sich am Rand der Minikarte nach unten. Fahre mit der Maus darüber, um den Namen zu sehen.",

@@ -24,9 +24,9 @@ You can turn biome and weather badges on or off separately, and set their size, 
 
 ## Missing or wrong zones
 
-Biomes come from `Data\ZoneTypes.lua`. Each line is a zone's English name, its Spanish name (or `false`), and its biomes. Subzones on the list take priority over the zone they're in.
+Biomes come from `Data\ZoneTypes.lua`. Each line is a zone's English name and its biomes (`grassland`, `wasteland`, `haunted`, `swamp`, `mountain`, `snowy`, `desert`, `city`, `underground`, `volcanic`). Subzones on the list take priority over the zone they're in.
 
-`Data\ZoneAreaIDs.lua` maps each name to the game's area IDs, so zones are recognized in any client language. A zone without IDs still works if your client is in English or Spanish.
+`Data\ZoneAreaIDs.lua` maps each name to the game's area IDs, so zones are recognized in any client language. A zone without IDs is only recognized on English clients.
 
 If you find a wrong or missing zone, open an issue or leave a comment on CurseForge.
 
@@ -41,7 +41,7 @@ English, Spanish, German, French, Italian, Brazilian Portuguese, Russian, Korean
 ```lua
 BiomeBadges.SetPriority(fn) -- fn() returns { [biome] = true }; those badges go first
 BiomeBadges.Refresh()       -- update the badges now
-BiomeBadges.ZoneIs(biome)   -- true if you're in a zone of that biome ("pradera", "paramo", ...)
+BiomeBadges.ZoneIs(biome)   -- true if you're in a zone of that biome ("grassland", "wasteland", ...)
 ```
 
 ## License

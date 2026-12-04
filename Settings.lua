@@ -102,10 +102,10 @@ help:SetText(TEXT.help)
 local SCALE = 0.9
 local DIEL_X, DIEL_Y = 55, 86
 local MOCK_ZONES = {
-    { "pradera" }, { "pradera", "paramo" }, { "paramo", "embrujada", "pradera" }, { "embrujada", "pradera" },
-    { "nevada", "montana", "pradera" }, { "desierto", "paramo" }, { "ciudad", "subterranea" },
+    { "grassland" }, { "grassland", "wasteland" }, { "wasteland", "haunted", "grassland" }, { "haunted", "grassland" },
+    { "snowy", "mountain", "grassland" }, { "desert", "wasteland" }, { "city", "underground" },
 }
-local MOCK_WEATHER = { "lluvia", "lluvia", false, "niebla", "nieve", "arena", false }
+local MOCK_WEATHER = { "rain", "rain", false, "other", "snow", "sandstorm", false }
 local MOCK_EVERY = 2.6 -- seconds per zone
 
 local holder = CreateFrame("Frame", nil, page)

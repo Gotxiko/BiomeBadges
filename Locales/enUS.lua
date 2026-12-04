@@ -8,11 +8,11 @@ local _, ns = ...
 
 ns.L = {
     zoneNames = {
-        pradera = "Grasslands", paramo = "Wastelands", embrujada = "Haunted zones", pantano = "Swamps",
-        montana = "Mountains", nevada = "Snowy zones", desierto = "Deserts", ciudad = "Strongholds and cities",
-        subterranea = "Underground zones", volcanica = "Volcanic zones",
+        grassland = "Grasslands", wasteland = "Wastelands", haunted = "Haunted zones", swamp = "Swamps",
+        mountain = "Mountains", snowy = "Snowy zones", desert = "Deserts", city = "Strongholds and cities",
+        underground = "Underground zones", volcanic = "Volcanic zones",
     },
-    weatherNames = { lluvia = "Rain", nieve = "Snow", arena = "Sandstorm", niebla = "Other weather" },
+    weatherNames = { rain = "Rain", snow = "Snow", sandstorm = "Sandstorm", other = "Other weather" },
     title       = "Biome Badges",
     intro       = "Round badges around the minimap: the kinds of zone you're in, and the weather.",
     biome       = "Biome badges",
@@ -28,6 +28,10 @@ ns.L = {
     noKind      = "no known kind of zone",
     notListed   = "%s isn't in the zone list",
     clear       = "no badge (clear)",
+    weatherMissing = "weather: C_Weather.GetCurrentWeather is not available",
+    weatherError   = "weather: C_Weather.GetCurrentWeather returned %s",
+    weatherSecret  = "weather: hidden by the game",
+    weatherInfo    = "weather type %s, intensity %s -> %s",
 }
 
 -- For the other languages' files: on the given clients only, L's texts overwritten by t's (the

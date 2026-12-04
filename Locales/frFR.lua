@@ -3,11 +3,11 @@ local _, ns = ...
 
 ns.Translate({ "frFR" }, {
     zoneNames = {
-        pradera = "Prairies", paramo = "Terres désolées", embrujada = "Zones hantées", pantano = "Marais",
-        montana = "Montagnes", nevada = "Zones enneigées", desierto = "Déserts", ciudad = "Forteresses et cités",
-        subterranea = "Zones souterraines", volcanica = "Zones volcaniques",
+        grassland = "Prairies", wasteland = "Terres désolées", haunted = "Zones hantées", swamp = "Marais",
+        mountain = "Montagnes", snowy = "Zones enneigées", desert = "Déserts", city = "Forteresses et cités",
+        underground = "Zones souterraines", volcanic = "Zones volcaniques",
     },
-    weatherNames = { lluvia = "Pluie", nieve = "Neige", arena = "Tempête de sable", niebla = "Autre météo" },
+    weatherNames = { rain = "Pluie", snow = "Neige", sandstorm = "Tempête de sable", other = "Autre météo" },
     intro       = "Des insignes ronds autour de la minicarte : les types de zone où vous êtes, et la météo.",
     biome       = "Insignes de biome",
     biomeDesc   = "Les types de zone où vous êtes (prairies, terres désolées...), un insigne chacun à côté de l'insigne jour / nuit de la minicarte ; s'il y en a plusieurs, ils descendent le long du bord de la minicarte. Survolez-en un pour voir son nom.",

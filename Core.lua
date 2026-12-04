@@ -50,18 +50,10 @@ function ns.Readable(v)
     return not (issecretvalue and issecretvalue(v))
 end
 
--- "Bahía del Botín" -> "bahia del botin"
-local FOLD = { ["á"] = "a", ["é"] = "e", ["í"] = "i", ["ó"] = "o", ["ú"] = "u", ["ü"] = "u", ["ñ"] = "n",
-               ["Á"] = "a", ["É"] = "e", ["Í"] = "i", ["Ó"] = "o", ["Ú"] = "u", ["Ü"] = "u", ["Ñ"] = "n" }
-function ns.Fold(s)
-    s = s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("%-", " ")
-    return (s:gsub("[\195][\128-\191]", function(c) return FOLD[c] or c end)):lower()
-end
-
 -- Public API:
 --   BiomeBadges.SetPriority(fn)  fn() returns { [kind] = true }; those kinds sit nearest the day / night badge
 --   BiomeBadges.Refresh()
---   BiomeBadges.ZoneIs(kind)     e.g. "pradera", "paramo"
+--   BiomeBadges.ZoneIs(kind)     e.g. "grassland", "wasteland"
 BiomeBadges = BiomeBadges or {}
 function BiomeBadges.SetPriority(fn)
     ns.priority = type(fn) == "function" and fn or nil
