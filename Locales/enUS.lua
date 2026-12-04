@@ -1,0 +1,52 @@
+-- BiomeBadges — English: the baseline. Every text the addon shows is here, and this table is what
+-- the addon reads (ns.L). Each other language's file (Locales\xxXX.lua) runs only on its own client
+-- and overwrites the texts it translates; anything it leaves out stays in English.
+--
+-- zoneNames: the kinds of zone (Data\ZoneTypes.lua's words), as a badge's tooltip names them
+-- weatherNames: the weather badges, by their key (Badges.lua's WEATHER_KINDS)
+local _, ns = ...
+
+ns.L = {
+    zoneNames = {
+        pradera = "Grasslands", paramo = "Wastelands", embrujada = "Haunted zones", pantano = "Swamps",
+        montana = "Mountains", nevada = "Snowy zones", desierto = "Deserts", ciudad = "Strongholds and cities",
+        subterranea = "Underground zones", volcanica = "Volcanic zones",
+    },
+    weatherNames = { lluvia = "Rain", nieve = "Snow", arena = "Sandstorm", niebla = "Other weather" },
+    title       = "Biome Badges",
+    intro       = "Round badges around the minimap: the kinds of zone you're in, and the weather.",
+    biome       = "Biome badges",
+    biomeDesc   = "The kinds of zone you're in (grasslands, wastelands...), one badge each beside the minimap's day / night badge; with more than one, they go on down along the minimap's edge. Hover one for its name.",
+    weather     = "Weather badges",
+    weatherDesc = "The weather now (rain, snow, sandstorm...), on the minimap's left side, mirroring the biome badges. None in clear weather.",
+    size        = "Size",
+    margin      = "Margin",
+    gap         = "Gap",
+    preview     = "Preview",
+    reset       = "Reset to defaults",
+    help        = "/biomebadges zone: where you are, its kinds of zone and the weather.",
+    noKind      = "no known kind of zone",
+    notListed   = "%s isn't in the zone list",
+    clear       = "no badge (clear)",
+}
+
+-- For the other languages' files: on the given clients only, L's texts overwritten by t's (the
+-- nested tables, zoneNames and weatherNames, name by name). A key English doesn't have is ignored.
+function ns.Translate(locales, t)
+    local here = GetLocale and GetLocale() or "enUS"
+    local match = false
+    for _, l in ipairs(locales) do
+        if l == here then match = true end
+    end
+    if not match then return end
+    local L = ns.L
+    for k, v in pairs(t) do
+        if type(L[k]) == "table" and type(v) == "table" then
+            for kk, vv in pairs(v) do
+                if L[k][kk] ~= nil then L[k][kk] = vv end
+            end
+        elseif type(L[k]) == type(v) then
+            L[k] = v
+        end
+    end
+end

@@ -1,0 +1,13 @@
+package-as: BiomeBadges
+
+# what stays out of the zip players download
+ignore:
+    - README.md
+    - CURSEFORGE.md
+    - Media
+    - .github
+    - .luarc.json
+
+manual-changelog:
+    filename: CHANGELOG.md
+    markup-type: markdown

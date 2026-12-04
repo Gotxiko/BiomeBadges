@@ -1,0 +1,35 @@
+## Interface: 16001
+## Title: Biome Badges
+## Notes: Round badges around the minimap for the kinds of zone you're in (WoW Forever's biomes) and the weather now.
+## Notes-esES: Insignias redondas alrededor del minimapa: los tipos de zona en que estás (los biomas de WoW Forever) y el clima.
+## Notes-esMX: Insignias redondas alrededor del minimapa: los tipos de zona en que estás (los biomas de WoW Forever) y el clima.
+## Notes-deDE: Runde Abzeichen um die Minikarte: die Gebietsarten, in denen du bist (die Biome von WoW Forever), und das Wetter.
+## Notes-frFR: Des insignes ronds autour de la minicarte : les types de zone où vous êtes (les biomes de WoW Forever) et la météo.
+## Notes-itIT: Distintivi rotondi intorno alla minimappa: i tipi di zona in cui ti trovi (i biomi di WoW Forever) e il meteo.
+## Notes-ptBR: Insígnias redondas ao redor do minimapa: os tipos de zona em que você está (os biomas de WoW Forever) e o clima.
+## Notes-ruRU: Круглые значки вокруг миникарты: типы местности (биомы WoW Forever) и погода.
+## Notes-koKR: 미니맵 주위의 둥근 배지: 현재 지역의 종류(WoW Forever의 생물군계)와 날씨.
+## Notes-zhCN: 小地图周围的圆形徽章：你所在区域的类型（WoW Forever 的生态）和天气。
+## Notes-zhTW: 小地圖周圍的圓形徽章：你所在區域的類型（WoW Forever 的生態）和天氣。
+## Author: gotzon
+## Version: @project-version@
+## X-License: MIT
+## X-Curse-Project-ID: 1850757
+## SavedVariables: BiomeBadgesDB
+## IconTexture: Interface\Icons\INV_Misc_Map_01
+
+Locales\enUS.lua
+Locales\esES.lua
+Locales\deDE.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Data\ZoneTypes.lua
+Data\ZoneAreaIDs.lua
+Core.lua
+Badges.lua
+Settings.lua

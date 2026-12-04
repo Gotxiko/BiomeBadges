@@ -1,0 +1,32 @@
+name: Package and release
+
+# Pushing a version tag (v1.0.0, v1.1.0...) packages the addon (.pkgmeta) and uploads it to
+# CurseForge (the project in the .toc's X-Curse-Project-ID) and to GitHub Releases.
+# Needs the repository secret CF_API_KEY (a CurseForge API token).
+
+permissions:
+  contents: read
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Clone project
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Package and release
+        uses: BigWigsMods/packager@v2.7.0
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
