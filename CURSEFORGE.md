@@ -29,7 +29,7 @@ The weather now (rain, snow, sandstorm or other weather), as a badge on the mini
 
 ## Details
 
-- Badges slide in and out smoothly as you change zones or the weather changes.
+- Badges slide in and out smoothly as you change zones or the weather changes. In Edit Mode you can turn this off or pick the way they slide.
 - They follow the day / night badge wherever Edit Mode or another addon moves it, at its scale.
 - Covers every zone, dungeon, raid, battleground and city, including the zones new in Forever.
 - Works in every game language: English, Spanish, German, French, Italian, Brazilian Portuguese, Russian, Korean and Chinese.
@@ -37,13 +37,15 @@ The weather now (rain, snow, sandstorm or other weather), as a badge on the mini
 
 ## Settings
 
-Find them under **Options > AddOns > Biome Badges**, or type `/biomebadges` (or `/biomes`).
+Everything is in **Edit Mode**: open it and click the biome or weather badges.
 
-- Turn biome badges and weather badges on or off separately.
-- For each, set the **size** (60-160% of the day / night badge), the **margin** from the day / night badge and the **gap** between badges.
-- A live preview cycles through sample zones and weathers. It looks like your own minimap: Blizzard's, or FlareUI's if you use its minimap.
+- **Show** or hide biome badges and weather badges separately.
+- Set the **size** (60-160% of the day / night badge), the **margin** from the day / night badge and the **gap** between badges.
+- Untick **Lock to minimap** to drag biome or weather badges anywhere on screen and choose which way they grow: right, left, down or up.
+- Turn the fade in / out **animation** off, or pick the way badges slide.
+- Saved per Edit Mode layout, like Blizzard's own settings.
 
-`/biomebadges zone` prints where you are, its kinds of zone and the weather.
+`/biomebadges zone` prints where you are, its kinds of zone and the weather. `/biomebadges reset` puts every setting back to its default.
 
 ## Zone list
 

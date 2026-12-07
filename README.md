@@ -12,15 +12,20 @@ Biome badges go next to the day/night badge on the minimap and continue down its
 
 Get it from [CurseForge](https://www.curseforge.com/projects/1850757), or copy this folder into `Interface\AddOns\BiomeBadges`.
 
-No other addons needed.
+No other addons needed. Edit Mode support uses the embedded [LibEditMode](https://github.com/p3lim-wow/LibEditMode) by p3lim.
 
 ## Settings
 
-Open them with `/biomebadges` (or `/biomes`), or from Options > AddOns > Biome Badges.
+Every setting is in Edit Mode. Open it and click the biome or weather badges. Each row has:
 
-You can turn biome and weather badges on or off separately, and set their size, the margin from the day/night badge, and the gap between badges. The settings page shows a preview on a minimap that matches yours (Blizzard's, or FlareUI's if you use its minimap module).
+- **Show**: turn the row on or off. A row that's off still shows in Edit Mode, faded, so you can turn it back on.
+- **Lock to minimap**: the badges sit around the minimap. Untick it to drag the row anywhere and pick which way it grows (right, left, down or up).
+- **Size**, **Margin** (from the day/night badge, on the minimap only) and **Gap** (between badges).
+- **Animate** and **Slide**: turn off the fade in / out, or pick the way badges slide.
 
-`/biomebadges zone` prints your current zone, its biomes, and the weather.
+All of these are saved per Edit Mode layout.
+
+`/biomebadges zone` prints your current zone, its biomes, and the weather. `/biomebadges reset` puts every setting back to its default.
 
 ## Missing or wrong zones
 

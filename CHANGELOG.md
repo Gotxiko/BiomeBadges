@@ -1,5 +1,14 @@
 # Biome Badges
 
+## 1.1.0
+
+- **Edit Mode**: biome and weather badges are now in Blizzard's Edit Mode. Click a row for every setting: show, size, margin and gap all moved there.
+- The Options > AddOns page is gone. `/biomebadges` lists the commands; `/biomebadges reset` resets every setting.
+- **Lock to minimap**: untick it to drag biome or weather badges anywhere on screen and choose which way they grow (right, left, down or up). Size and gap still apply.
+- **Animate**: turn the fade in / out off, or pick the way badges slide (automatic, right, left, down, up, or fade only).
+- Like Blizzard's own Edit Mode settings, these are kept per Edit Mode layout. Your 1.0 settings carry over to every layout.
+- Embeds LibEditMode by p3lim.
+
 ## 1.0.2
 
 - Fixed compatibility with FlareUI's square minimap.
